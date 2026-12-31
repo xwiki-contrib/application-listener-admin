@@ -98,10 +98,10 @@ try {
     cm.getInstance(ScriptService.class, 'listeneradmin');
   }  
 } catch(ComponentLookupException e) {
-  DefaultComponentDescriptor descriptor = new DefaultComponentDescriptor(implementation: ListenerAdmin.class, role: ScriptService.class, roleHint: 'listeneradmin');
-  descriptor.addComponentDependency(new DefaultComponentDependency(name: 'observation', role: ObservationManager.class, roleHint: 'default'));
-  descriptor.addComponentDependency(new DefaultComponentDependency(name: 'cam', role: ContextualAuthorizationManager.class, roleHint: 'default'));
-  descriptor.addComponentDependency(new DefaultComponentDependency(name: 'cm', role: ComponentManager.class, roleHint: 'default'));
+  DefaultComponentDescriptor descriptor = new DefaultComponentDescriptor(implementation: ListenerAdmin.class, roleType: ScriptService.class, roleHint: 'listeneradmin');
+  descriptor.addComponentDependency(new DefaultComponentDependency(name: 'observation', roleType: ObservationManager.class, roleHint: 'default'));
+  descriptor.addComponentDependency(new DefaultComponentDependency(name: 'cam', roleType: ContextualAuthorizationManager.class, roleHint: 'default'));
+  descriptor.addComponentDependency(new DefaultComponentDependency(name: 'cm', roleType: ComponentManager.class, roleHint: 'default'));
   cm.registerComponent(descriptor);
   out.println("{{success}}Script service successfully registered{{/success}}")
 }
